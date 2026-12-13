@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Document Status</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f5f9;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px #00000015;
+        }
+
+        h2 {
+            color: #243b55;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 13px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #243b55;
+            color: white;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        #message {
+            text-align: center;
+            margin: 20px;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        @media(max-width: 650px) {
+            .container {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>My Document Status</h2>
+
+    <p id="message">Loading your documents...</p>
+
+    <table id="documentTable" hidden>
+        <thead>
+            <tr>
+                <th>Document Type</th>
+                <th>Document Number</th>
+                <th>Upload Date</th>
+                <th>Status</th>
+                <th>Remarks</th>
+            </tr>
+        </thead>
+
+        <tbody id="documentList"></tbody>
+    </table>
+
+    <a class="back" href="dashboard.html">Back to Dashboard</a>
+
+</div>
+
+<script>
+async function loadDocuments() {
+
+    const message = document.getElementById("message");
+    const table = document.getElementById("documentTable");
+    const list = document.getElementById("documentList");
+
+    try {
+        const response = await fetch("/my-documents");
+
+        if (response.status === 401) {
+            window.location.href = "login.html";
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error("Unable to load documents.");
+        }
+
+        const documents = await response.json();
+
+        if (documents.length === 0) {
+            message.textContent = "No documents uploaded yet.";
+            return;
+        }
+
+        documents.forEach(doc => {
+            const row = document.createElement("tr");
+
+            const values = [
+                doc.documentType,
+                doc.documentNumber,
+                doc.uploadedAt || "Not available",
+                doc.status,
+                doc.remarks || "No remarks"
+            ];
+
+            values.forEach(value => {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.appendChild(cell);
+            });
+
+            list.appendChild(row);
+        });
+
+        message.textContent = "Your uploaded documents:";
+        table.hidden = false;
+
+    } catch (error) {
+        message.textContent = "Unable to load documents. Please try again.";
+    }
+}
+
+loadDocuments();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Documents</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f5f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px #00000018;
+        }
+
+        h2 {
+            color: #243b55;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px;
+            margin-top: 8px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 12px;
+            background: #2874a6;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .back {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Upload Your Documents</h2>
+
+    <form action="/upload" method="post"
+          enctype="multipart/form-data">
+
+        <label>Document Type:</label>
+        <select name="documentType" required>
+            <option value="">Select Document</option>
+            <option value="Aadhaar Card">Aadhaar Card</option>
+            <option value="10th Marksheet">10th Marksheet</option>
+            <option value="12th Marksheet">12th Marksheet</option>
+            <option value="College ID">College ID</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label>Document Number:</label>
+        <input type="text" name="documentNumber" required>
+
+        <label>Select File (PDF/JPG/PNG):</label>
+        <input type="file" name="file"
+               accept=".pdf,.jpg,.jpeg,.png" required>
+
+        <button type="submit">Upload Document</button>
+
+    </form>
+
+    <a class="back" href="dashboard.html">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>
